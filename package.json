@@ -1,0 +1,27 @@
+{
+  "name": "ginger-lx-draw-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node --env-file-if-exists=.env server.mjs",
+    "dev:ui": "vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node test/all.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.112.3",
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "supabase": "2.115.0"
+  }
+}

@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {analyseSlip,predict} from '../api/_lib/engine.js';
+test('probabilities are calibrated to a full outcome distribution',()=>{const p=predict({home:'Everton',away:'Crystal Palace'});const sum=p.probabilities.home+p.probabilities.draw+p.probabilities.away;assert.ok(Math.abs(sum-100)<1);assert.ok(p.draw>0&&p.draw<100)});
+test('baseline slip analysis identifies a weak link and revised score',()=>{const a=analyseSlip([{id:'1',home:'Everton',away:'Crystal Palace'},{id:'2',home:'Torino',away:'Udinese'}]);assert.equal(a.matches.length,2);assert.ok(a.weakLink);assert.ok(a.overall>=0&&a.overall<=100)});
