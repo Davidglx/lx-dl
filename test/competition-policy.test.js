@@ -54,3 +54,4 @@ test('Draw 20 reserves qualified South American ideas while Daily 20 excludes So
   assert.deepEqual(daily.map(pick=>pick.id),['2','1']);
   assert.equal(daily.some(isSouthAmericanCompetition),false);
 });
+//test
